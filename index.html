@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Матрёна — ресторан русской кухни</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&family=Ruslan+Display&family=Rubik:wght@400;500&display=swap">
+<style>
+:root{--red:#a3151f;--red2:#740c14;--bg:#fffaf6;--card:#fff;--ink:#2a1616;--mute:#79635f;--line:#f0dcd5;--rose:#fbe9e6;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18'%3E%3Cpath d='M12 1l8 8-8 8-8-8z' fill='%23ffffff'/%3E%3Cpath d='M12 5l4 4-4 4-4-4z' fill='%23a3151f'/%3E%3Crect x='0' y='7' width='3' height='4' fill='%23ffffff'/%3E%3Crect x='21' y='7' width='3' height='4' fill='%23ffffff'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif}
+h1,h2,h3{font-weight:400;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:8;background:var(--red);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{font-family:"Ruslan Display",Georgia,serif;font-size:28px;margin-right:auto;color:#fff;text-decoration:none}
+.top a.l{color:#fff;text-decoration:none;font-size:15px;opacity:.92}
+.cartbtn{background:#fff;color:var(--red);border:0;border-radius:99px;padding:8px 16px;font:inherit;font-weight:500;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cartbtn b{background:var(--red);color:#fff;border-radius:99px;min-width:22px;padding:0 6px;text-align:center;font-size:14px}
+.hero{background:linear-gradient(rgba(116,12,20,.72),rgba(60,6,10,.9)),url(photos/hero.jpg) center/cover,linear-gradient(160deg,var(--red),var(--red2));color:#fff;text-align:center;padding:64px 0 54px}
+.hero h1{font-family:"Ruslan Display",Georgia,serif;font-size:clamp(56px,14vw,118px);line-height:1.05}
+.hero p{font:20px/1.4 Alice,Georgia,serif;max-width:30em;margin:12px auto 22px}
+.cta{display:inline-block;background:#fff;color:var(--red);padding:12px 28px;border-radius:99px;text-decoration:none;font-weight:500}
+.band{height:18px;background:var(--red) var(--pat) repeat-x}
+.tabs{position:sticky;top:60px;z-index:7;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:14px 18px;border-bottom:1px solid var(--line);margin:0 -18px}
+.tabs button{flex:none;border:1.5px solid var(--red);background:#fff;color:var(--red);padding:7px 18px;border-radius:99px;font:inherit;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--red);color:#fff}
+h2{font-family:"Ruslan Display",Georgia,serif;font-size:34px;color:var(--red);margin:34px 0 14px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:2px;background:var(--red);opacity:.25}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.dish{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(116,12,20,.12);transition:transform .2s,box-shadow .2s}
+.dish:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(116,12,20,.22)}
+.pic{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--rose),#f5cfc8);display:grid;place-items:center;font-size:64px;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.dish:hover .pic img{transform:scale(1.06)}
+.in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish h3{font:21px/1.25 Alice,Georgia,serif}
+.dish p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-weight:500;font-size:20px;color:var(--red)}
+.add{border:0;background:var(--red);color:#fff;padding:9px 18px;border-radius:99px;font:inherit;cursor:pointer}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--red);background:#fff;color:var(--red);font-size:18px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #e8b64a;outline-offset:2px}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:13px 18px;background:var(--red);color:#fff;border:0;display:none;justify-content:space-between;width:100%;font:inherit;font-size:17px;z-index:9;cursor:pointer;box-shadow:0 -3px 12px rgba(0,0,0,.25)}
+#bar.on{display:flex}
+#sheet{position:fixed;inset:0;background:rgba(30,6,8,.6);z-index:20;display:none;justify-content:flex-end}
+#sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:470px;height:100%;overflow:auto;padding-bottom:20px}
+.pad{padding:8px 18px}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--red);color:#fff}
+.ph h2{margin:0;font-size:28px;color:#fff;display:block}.ph h2::after{display:none}
+.x{border:0;background:none;font-size:30px;cursor:pointer;color:#fff}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.total{display:flex;justify-content:space-between;font:23px Alice,Georgia,serif;margin:14px 0;color:var(--red)}
+label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+input[type=text],input[type=tel],textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;margin-top:4px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.mode label{margin:0;border:1.5px solid var(--line);border-radius:8px;padding:9px;text-align:center;cursor:pointer;color:var(--ink);background:#fff}
+.mode input{display:none}
+.mode label:has(input:checked){border-color:var(--red);background:var(--rose);color:var(--red);font-weight:500}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+.btns{display:grid;gap:8px;margin-top:12px}
+.btn{border:0;border-radius:10px;padding:13px;font:inherit;font-size:16px;cursor:pointer}
+.p{background:var(--red);color:#fff}.s{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+footer{background:var(--red2);color:#fff;margin-top:50px;padding:0 0 90px}
+footer .wrap{padding-top:30px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer a{color:#fff}
+footer .brand{font-size:30px;display:block}
+@media (max-width:640px){#sheet{align-items:flex-end}.panel{height:auto;max-height:92%;border-radius:16px 16px 0 0}.top a.l{display:none}.tabs{margin:0 -18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="brand" href="#">Матрёна</a>
+<a class="l" href="#menu">Меню</a><a class="l" href="#contacts">Контакты</a>
+<button class="cartbtn" id="cartBtn" type="button">🧺 Корзина <b id="cnt">0</b></button></div></div>
+<header class="hero"><div class="wrap">
+<h1>Матрёна</h1>
+<p>Ресторан русской кухни. Борщ, пельмени, блины и пироги по домашним рецептам. Закажите онлайн: приготовим и привезём.</p>
+<a class="cta" href="#menu">Смотреть меню</a>
+</div></header>
+<div class="band"></div>
+<main class="wrap" id="menu"><nav class="tabs" id="tabs" aria-label="Категории"></nav><div id="list"></div></main>
+<footer id="contacts"><div class="band"></div><div class="wrap">
+<div><span class="brand">Матрёна</span>Ресторан русской кухни<br>Ежедневно 10:00–22:00</div>
+<div>Телефон: <a href="tel:+79091010217">+7 909 101-02-17</a><br><a id="vkl" href="#" target="_blank" rel="noopener">Мы ВКонтакте</a></div>
+</div></footer>
+
+<button id="bar" type="button"><span id="barN"></span><b id="barT"></b></button>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Корзина"><div class="panel" id="panel"></div></div>
+
+<script>
+// Номер для SMS: международный формат, только цифры
+var OWNER_PHONE = "79091010217";
+// Ссылка на вашу страницу или сообщество ВКонтакте, например https://vk.me/matryona_cafe
+var VK_URL = "https://vk.me/";
+var MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+function copy(t){try{navigator.clipboard.writeText(t)}catch(e){}}
+
+// [категория, имя файла фото в папке photos (без .jpg), значок, название, описание, цена]
+var D=[
+["Завтраки","syrniki","🧀","Сырники со сметаной","Творог, ванилин, три штуки",290],
+["Завтраки","kasha","🥣","Каша пшённая с тыквой","Топлёное масло, тыква, мёд",240],
+["Завтраки","bliny-varenye","🥞","Блины с вареньем","Три тонких блина, варенье на выбор",260],
+["Завтраки","yaichnitsa","🍳","Яичница с колбасками","Три яйца, домашние колбаски, зелень",320],
+["Завтраки","draniki","🥔","Драники со сметаной","Картофельные оладьи, сметана",280],
+["Закуски","vinegret","🥗","Винегрет","Свёкла, картофель, морковь, квашеная капуста",220],
+["Закуски","ogurtsy","🥒","Солёные огурцы и грибы","Бочковые огурцы, маринованные грузди",290],
+["Закуски","selyodka","🐠","Селёдка с картошкой","Слабосолёная сельдь, лук, картофель",310],
+["Закуски","kholodets","🍖","Холодец с хреном","Говядина, свинина, чеснок",330],
+["Закуски","olive","🥗","Салат оливье","Классический, с говядиной",290],
+["Супы","borsch","🍲","Борщ со сметаной","Говядина, свёкла, капуста, ржаной сухарик",350],
+["Супы","shchi","🥣","Щи из свежей капусты","На мясном бульоне с зеленью",320],
+["Супы","ukha","🐟","Уха царская","Три вида рыбы, картофель, укроп",420],
+["Супы","solyanka","🍜","Солянка мясная","Копчёности, маслины, лимон",390],
+["Горячее","pelmeni","🥟","Пельмени домашние","Свинина и говядина, сметана, масло",420],
+["Горячее","stroganov","🥩","Бефстроганов с пюре","Говядина в сметанном соусе",560],
+["Горячее","kotleta","🍗","Котлета по-киевски","Куриное филе, масло, зелень, гарнир",480],
+["Горячее","kartofel","🥔","Картофель с грибами","Жареный картофель, лесные грибы, лук",340],
+["Горячее","golubtsy","🥬","Голубцы со сметаной","Капустные листья, мясо, рис",440],
+["Горячее","zharkoe","🍲","Жаркое в горшочке","Свинина, картофель, грибы",520],
+["Блины и пирожки","bliny","🥞","Блины с икрой","Три тонких блина, красная икра, сметана",690],
+["Блины и пирожки","bliny-myaso","🥞","Блины с мясом","Два блина с начинкой из говядины",340],
+["Блины и пирожки","pirog","🥧","Пирог с капустой","Дрожжевое тесто, тушёная капуста",180],
+["Блины и пирожки","rasstegai","🥮","Расстегай с рыбой","Открытый пирожок с сёмгой и рисом",230],
+["Блины и пирожки","pirozhok","🥟","Пирожок с картошкой","Печёный, с жареным луком",120],
+["Десерты","medovik","🍯","Медовик","Медовые коржи, сметанный крем",270],
+["Десерты","zapekanka","🧁","Творожная запеканка","Со сметаной и ягодами",250],
+["Десерты","pryanik","🍪","Пряники тульские","Три штуки, с глазурью",160],
+["Напитки","mors","🍹","Морс клюквенный","Домашний, 0,3 л",150],
+["Напитки","kvas","🥛","Квас хлебный","Холодный, 0,3 л",120],
+["Напитки","chai","🫖","Чай с травами","Чайник на двоих: мята, чабрец, зверобой",250],
+["Напитки","sbiten","🍵","Сбитень","Тёплый напиток на меду и специях",180]
+];
+var ITEMS=D.map(function(a,i){return{id:i,c:a[0],f:a[1],e:a[2],n:a[3],d:a[4],p:a[5]}});
+var CATS=[],cart={},cur="Все",form={name:"",phone:"",addr:"",note:"",mode:"delivery"};
+ITEMS.forEach(function(x){if(CATS.indexOf(x.c)<0)CATS.push(x.c)});
+var $=function(i){return document.getElementById(i)};
+var rub=function(n){return n.toLocaleString("ru-RU")+" ₽"};
+var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")};
+$("vkl").href=VK_URL;
+
+function tabs(){
+ $("tabs").innerHTML=["Все"].concat(CATS).map(function(c){return '<button type="button" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("");
+ [].forEach.call($("tabs").children,function(b){b.onclick=function(){cur=b.dataset.c;tabs();menu()}});
+}
+function ctl(id){
+ var q=cart[id]||0;
+ if(!q)return '<button class="add" type="button" data-a="+" data-id="'+id+'">В корзину</button>';
+ return '<div class="qty"><button type="button" aria-label="Меньше" data-a="-" data-id="'+id+'">−</button><b>'+q+'</b><button type="button" aria-label="Больше" data-a="+" data-id="'+id+'">+</button></div>';
+}
+function menu(){
+ var h="";
+ CATS.forEach(function(c){
+  if(cur!=="Все"&&cur!==c)return;
+  h+='<h2>'+c+'</h2><div class="grid">';
+  ITEMS.filter(function(x){return x.c===c}).forEach(function(x){
+   h+='<article class="dish"><div class="pic">'+x.e+'<img src="photos/'+x.f+'.jpg" alt="'+x.n+'" loading="lazy" onerror="this.remove()"></div><div class="in"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="row"><span class="price">'+rub(x.p)+'</span><span id="ctl'+x.id+'">'+ctl(x.id)+'</span></div></div></article>';
+  });
+  h+='</div>';
+ });
+ $("list").innerHTML=h;
+}
+function change(id,d){
+ cart[id]=Math.max(0,(cart[id]||0)+d);
+ if(!cart[id])delete cart[id];
+ var el=$("ctl"+id);if(el)el.innerHTML=ctl(id);
+ bar();
+ if($("sheet").classList.contains("on")){saveForm();panel()}
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-a]");if(!b)return;
+ change(+b.dataset.id,b.dataset.a==="+"?1:-1);
+});
+function totals(){var n=0,t=0;for(var k in cart){n+=cart[k];t+=cart[k]*ITEMS[k].p}return{n:n,t:t}}
+function bar(){
+ var s=totals();$("bar").classList.toggle("on",s.n>0);
+ $("barN").textContent="Корзина: "+s.n+" шт.";$("barT").textContent=rub(s.t);$("cnt").textContent=s.n;
+}
+function open(){$("sheet").classList.add("on");panel()}
+function close(){$("sheet").classList.remove("on")}
+$("bar").onclick=open;$("cartBtn").onclick=open;
+$("sheet").onclick=function(e){if(e.target===this)close()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+
+function saveForm(){
+ if(!$("fn"))return;
+ form.name=$("fn").value;form.phone=$("fp").value;form.addr=$("fa").value;form.note=$("fc").value;
+ form.mode=document.querySelector("input[name=mode]:checked").value;
+}
+function panel(){
+ var s=totals(),h='<div class="ph"><h2>Ваша корзина</h2><button class="x" type="button" id="cl" aria-label="Закрыть">×</button></div><div class="pad">';
+ if(!s.n){
+  h+='<p>Корзина пока пуста. Выберите блюда в меню.</p><div class="btns"><button class="btn p" type="button" id="back">Перейти к меню</button></div></div>';
+  $("panel").innerHTML=h;$("cl").onclick=close;$("back").onclick=close;return;
+ }
+ for(var k in cart){var x=ITEMS[k];h+='<div class="line"><span>'+x.e+' '+x.n+'</span><span class="qty"><button type="button" aria-label="Меньше" data-a="-" data-id="'+k+'">−</button><b>'+cart[k]+'</b><button type="button" aria-label="Больше" data-a="+" data-id="'+k+'">+</button></span><span>'+rub(x.p*cart[k])+'</span></div>'}
+ h+='<div class="total"><span>Итого</span><span>'+rub(s.t)+'</span></div>';
+ h+='<div class="mode"><label><input type="radio" name="mode" value="delivery"'+(form.mode==="delivery"?" checked":"")+'><span>Доставка</span></label><label><input type="radio" name="mode" value="pickup"'+(form.mode==="pickup"?" checked":"")+'><span>Самовывоз</span></label></div>';
+ h+='<label>Ваше имя<input type="text" id="fn" autocomplete="name" value="'+esc(form.name)+'"></label>';
+ h+='<label>Телефон<input type="tel" id="fp" autocomplete="tel" placeholder="+7 900 123-45-67" value="'+esc(form.phone)+'"></label>';
+ h+='<label id="la">Адрес доставки<input type="text" id="fa" autocomplete="street-address" placeholder="Улица, дом, квартира" value="'+esc(form.addr)+'"></label>';
+ h+='<label>Комментарий<textarea id="fc" rows="2">'+esc(form.note)+'</textarea></label>';
+ h+='<div class="err" id="err" role="alert"></div>';
+ h+='<div class="btns"><button class="btn p" type="button" id="wa">Отправить заказ во ВКонтакте</button>'+(MOB?'<button class="btn s" type="button" id="sm">Отправить заказ по SMS</button>':'')+'<button class="btn s" type="button" id="cp">Скопировать заказ</button><button class="btn s" type="button" id="clr">Очистить корзину</button></div></div>';
+ $("panel").innerHTML=h;
+ $("cl").onclick=function(){saveForm();close()};
+ var tog=function(){$("la").style.display=document.querySelector("input[name=mode]:checked").value==="pickup"?"none":"block"};
+ [].forEach.call(document.getElementsByName("mode"),function(r){r.onchange=function(){saveForm();tog()}});tog();
+ $("wa").onclick=function(){go("vk")};if($("sm"))$("sm").onclick=function(){go("sm")};$("cp").onclick=function(){go("cp")};
+ $("clr").onclick=function(){cart={};menu();bar();panel()};
+}
+function text(){
+ var s=totals(),t="Заказ из ресторана «Матрёна»\n\n";
+ for(var k in cart)t+="• "+ITEMS[k].n+" × "+cart[k]+" = "+rub(ITEMS[k].p*cart[k])+"\n";
+ t+="\nИтого: "+rub(s.t)+"\n\nИмя: "+form.name+"\nТелефон: "+form.phone;
+ t+=form.mode==="pickup"?"\nСамовывоз":"\nАдрес: "+form.addr;
+ if(form.note)t+="\nКомментарий: "+form.note;
+ return t;
+}
+function go(how){
+ saveForm();
+ var need=form.mode==="delivery"&&!form.addr.trim();
+ if(!form.name.trim()||form.phone.replace(/\D/g,"").length<10||need){$("err").textContent="Заполните имя, телефон (не меньше 10 цифр)"+(form.mode==="delivery"?" и адрес.":".");return}
+ $("err").textContent="";
+ var t=text();
+ if(how==="vk"){copy(t);window.open(VK_URL,"_blank");$("err").textContent="Заказ скопирован. Вставьте его в сообщение ВКонтакте и отправьте."}
+ else if(how==="sm")location.href="sms:+"+OWNER_PHONE+(IOS?"&":"?")+"body="+encodeURIComponent(t);
+ else{
+  try{navigator.clipboard.writeText(t).then(function(){$("err").textContent="Заказ скопирован. Отправьте его нам в любом мессенджере."},function(){$("err").textContent="Не удалось скопировать."})}catch(e){$("err").textContent="Не удалось скопировать."}
+ }
+}
+tabs();menu();bar();
+</script>
+</body>
+</html>
